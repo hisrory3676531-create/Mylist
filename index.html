@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>To Do List</title>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="To Do List">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">✓</div>
+          <div>
+            <h1 class="title">To Do List</h1>
+            <p class="subtitle">Спокойный список задач без лишнего шума</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="card" aria-label="Задачи">
+        <form id="todo-form" class="composer" autocomplete="off">
+          <label class="sr-only" for="todo-input">Новая задача</label>
+          <input
+            id="todo-input"
+            class="input input-text"
+            name="text"
+            type="text"
+            inputmode="text"
+            placeholder="Например: оплатить счета до пятницы"
+            maxlength="140"
+            aria-describedby="composer-hint"
+          />
+          <div class="due-field due-field--picker">
+            <span class="due-field-label" id="label-due-date">Дата</span>
+            <input id="todo-due" name="due" type="hidden" value="" />
+            <div class="picker-shell">
+              <button
+                type="button"
+                class="input pick-trigger"
+                id="due-date-trigger"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-labelledby="label-due-date"
+              >
+                <span class="pick-trigger__text" data-placeholder="дд.мм.гггг">дд.мм.гггг</span>
+              </button>
+              <div class="pick-popover" id="due-date-pop" hidden role="dialog" aria-label="Выбор даты">
+                <div class="pick-row">
+                  <label class="pick-label"
+                    >День
+                    <select id="pick-day" class="pick-select" size="6" aria-label="День"></select>
+                  </label>
+                  <label class="pick-label"
+                    >Месяц
+                    <select id="pick-month" class="pick-select" size="6" aria-label="Месяц"></select>
+                  </label>
+                  <label class="pick-label"
+                    >Год
+                    <select id="pick-year" class="pick-select" size="6" aria-label="Год"></select>
+                  </label>
+                </div>
+                <div class="pick-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="pick-date-apply">Готово</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="pick-date-clear">Сбросить</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="due-field due-field--picker">
+            <span class="due-field-label" id="label-due-time">Время</span>
+            <input id="todo-time" name="dueTime" type="hidden" value="" />
+            <div class="picker-shell">
+              <button
+                type="button"
+                class="input pick-trigger"
+                id="due-time-trigger"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-labelledby="label-due-time"
+              >
+                <span class="pick-trigger__text" data-placeholder="—:—">—:—</span>
+              </button>
+              <div class="pick-popover" id="due-time-pop" hidden role="dialog" aria-label="Выбор времени">
+                <div class="pick-row pick-row--time">
+                  <label class="pick-label"
+                    >Часы
+                    <select id="pick-hour" class="pick-select" size="8" aria-label="Часы"></select>
+                  </label>
+                  <label class="pick-label"
+                    >Минуты
+                    <select id="pick-minute" class="pick-select" size="8" aria-label="Минуты"></select>
+                  </label>
+                </div>
+                <div class="pick-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="pick-time-apply">Готово</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="pick-time-clear">Сбросить</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Добавить</button>
+        </form>
+        <div id="composer-hint" class="hint">
+          Нажмите на дату или время — откроется список для выбора. Срок в прошлом установить нельзя. Enter —
+          добавить.
+        </div>
+
+        <div class="toolbar" role="toolbar" aria-label="Фильтры и действия">
+          <div class="segmented" aria-label="Фильтр задач">
+            <button class="seg" type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button class="seg" type="button" data-filter="active" aria-pressed="false">Активные</button>
+            <button class="seg" type="button" data-filter="done" aria-pressed="false">Выполненные</button>
+          </div>
+          <button id="clear-done" class="btn btn-ghost" type="button">Очистить выполненные</button>
+        </div>
+
+        <div class="meta">
+          <span id="counter" class="counter" aria-live="polite"></span>
+        </div>
+
+        <ul id="list" class="list" aria-label="Список задач"></ul>
+
+        <div id="empty" class="empty" hidden>
+          <div class="empty-title">Пока задач нет</div>
+          <div class="empty-subtitle">Добавьте первую — и она появится здесь.</div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Данные хранятся локально в браузере (localStorage).</span>
+      </footer>
+    </main>
+
+    <script src="./app.bundle.js" defer></script>
+  </body>
+</html>
